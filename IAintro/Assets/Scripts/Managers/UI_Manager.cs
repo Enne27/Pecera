@@ -36,43 +36,27 @@ public class UI_Manager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
-        GenerateFishTypeImage();
     }
     #endregion
 
     #region VARS
     [SerializeField] Slider fishAmountSlider;
-    [SerializeField] TextMeshProUGUI fishTotalAmount;
     [SerializeField] TextMeshProUGUI fishAmountTypeText;
-    [SerializeField] HorizontalLayoutGroup layout;
     #endregion
 
     public void UpdateFishAmountUI(List<int> fishAmount)
     {
-        fishTotalAmount.text = "Fishes: " + fishAmountSlider.value.ToString();
         string info = "";
-        FishPrefabs db = FishManager.instance.fishDatabase;
+        FishPrefabs fish_db = FishManager.instance.fishDatabase;
 
-        for (int i = 0; i < db.arrayPrefabs.Length; i++)
+        for (int currentFish = 0; currentFish < fish_db.arrayPrefabs.Length; currentFish++)
         {
-            string label = db.arrayPrefabs[i].label.ToString();
-            info += $"{label}: {fishAmount[i]}";
-            if (i < fishAmount.Count - 1) info += ", ";
+            string label = fish_db.arrayPrefabs[currentFish].label.ToString();
+            if(label.Contains("2D"))
+                info += $"<voffset=10><sprite name=\"{label}\"></voffset> {fishAmount[currentFish]}";
+            if (currentFish < fishAmount.Count - 1) info += ",    ";
         }
 
         fishAmountTypeText.text = info;
-    }
-
-    public void GenerateFishTypeImage()
-    {
-        FishPrefabs db = FishManager.instance.fishDatabase;
-
-        foreach (FishEntry prefab in db.arrayPrefabs)
-        {
-            GameObject spriteFish = new GameObject(prefab.label.ToString(), typeof(Image));
-            spriteFish.transform.SetParent(layout.transform, false);
-            spriteFish.GetComponent<Image>().sprite = prefab.previewSprite;
-        }
     }
 }

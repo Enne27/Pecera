@@ -97,82 +97,16 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SpritesPecera_0
+      name: LITTLE_2D
       rect:
         serializedVersion: 2
-        x: 96
-        y: 622
-        width: 283
-        height: 376
+        x: 122
+        y: 240
+        width: 624
+        height: 503
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 55999ba618ef9494fb94320b78394551
-      internalID: 698981295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpritesPecera_1
-      rect:
-        serializedVersion: 2
-        x: 523
-        y: 727
-        width: 411
-        height: 228
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e139087541139047a3ad2d13d7fe732
-      internalID: -986524398
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpritesPecera_2
-      rect:
-        serializedVersion: 2
-        x: 207
-        y: 30
-        width: 478
-        height: 606
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 808f788235e914b46a7bda0fd737738b
-      internalID: 195513344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpritesPecera_3
-      rect:
-        serializedVersion: 2
-        x: 756
-        y: 565
-        width: 71
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 0, y: 1, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -185,35 +119,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpritesPecera_4
-      rect:
-        serializedVersion: 2
-        x: 884
-        y: 529
-        width: 146
-        height: 143
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 29a0d40671812734ea0f233d62bf24a7
-      internalID: 1457695617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: SpritesPecera_5
       rect:
         serializedVersion: 2
-        x: 0
-        y: 3
-        width: 257
-        height: 237
+        x: 756
+        y: 565
+        width: 71
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -232,10 +144,10 @@ TextureImporter:
       name: SpritesPecera_6
       rect:
         serializedVersion: 2
-        x: 696
-        y: 27
-        width: 140
-        height: 77
+        x: 884
+        y: 529
+        width: 146
+        height: 143
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -254,10 +166,10 @@ TextureImporter:
       name: SpritesPecera_7
       rect:
         serializedVersion: 2
-        x: 842
-        y: 24
-        width: 238
-        height: 399
+        x: 0
+        y: 3
+        width: 257
+        height: 237
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -268,6 +180,94 @@ TextureImporter:
       bones: []
       spriteID: dc82569f4757e574789d8770fa695c35
       internalID: 1666784773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BIG_2D
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 747
+        width: 409
+        height: 319
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a7130e5183d30642846f2a2cf7bc5ff
+      internalID: -1521360294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FISH_2D
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 727
+        width: 411
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4ebde054b8c34045bc9d970303db4c4
+      internalID: 669406540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpritesPecera_8
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 27
+        width: 140
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9ec8715ec2fa1042a74c59ae00782cd
+      internalID: 9731409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpritesPecera_9
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 24
+        width: 265
+        height: 399
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e8c96b29006724ab08c9e05a811ab1
+      internalID: 822556481
       vertices: []
       indices: 
       edges: []
@@ -290,14 +290,16 @@ TextureImporter:
       - key: SpriteEditor.SliceOnImport
         value: False
     nameFileIdTable:
-      SpritesPecera_0: 698981295
-      SpritesPecera_1: -986524398
-      SpritesPecera_2: 195513344
-      SpritesPecera_3: -109507530
+      BIG_2D: -1521360294
+      FISH_2D: 669406540
+      LITTLE_2D: -109507530
+      SpritesPecera_1: 1680238697
       SpritesPecera_4: 1457695617
       SpritesPecera_5: -1088387644
       SpritesPecera_6: -1415716302
       SpritesPecera_7: 1666784773
+      SpritesPecera_8: 9731409
+      SpritesPecera_9: 822556481
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -49,9 +49,17 @@ PrefabInstance:
       value: LittleFish
       objectReference: {fileID: 0}
     - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
+      propertyPath: m_Size.x
+      value: 3.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
+      propertyPath: m_Size.y
+      value: 2.515
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 195513344, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
+      objectReference: {fileID: -109507530, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
     - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -62,6 +70,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
       propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874754050125707106, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
+      propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8497936152675047096, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}

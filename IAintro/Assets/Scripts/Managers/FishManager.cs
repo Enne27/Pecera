@@ -122,7 +122,7 @@ public class FishManager : MonoBehaviour
             float x = Random.Range(-tankSize.x / 3 /* +fishSize.x / 2*/, tankSize.x / 3 /*- fishSize.x / 2*/);
             float y = Random.Range(-tankSize.y / 3 /*+ fishSize.y / 2*/, tankSize.y / 3 /*- fishSize.y / 2*/);
 
-            fishRect.localPosition = new Vector3(x, y, Random.Range(0f, 3f));
+            fishRect.localPosition = new Vector3(x, y, 0f);
         }
     }
 

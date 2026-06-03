@@ -33,12 +33,32 @@ public class FishPrefabs : ScriptableObject
 #endif
 }
 
+public enum FishType
+{
+    FISH_2D,
+    BIG_2D,
+    LITTLE_2D,
+
+    FISH_3D, 
+    BIG_3D, 
+    LITTLE_3D
+}
+
+/// <summary>
+/// Clase serializable para los peces 2D.
+/// </summary>
 [System.Serializable] 
 public class FishEntry
 {
-    public enum FishType{FISH, BIG, LITTLE};
-
     public FishType label;
     public GameObject prefab;
     public Sprite previewSprite;
+}
+
+[System.Serializable]
+public class FishEntry3D
+{
+    public FishType label;
+    public GameObject prefab;
+    public Mesh previewMesh;
 }

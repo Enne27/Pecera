@@ -42,12 +42,12 @@ public class MouseInteraction : MonoBehaviour
                     sb.target = goTarget.transform;
                 sb.target.position = (Vector3)mousePos;
 
-                if (Input.GetMouseButtonDown(0) && (sb.fishType == FishEntry.FishType.FISH || sb.fishType == FishEntry.FishType.BIG)) 
+                if (Input.GetMouseButtonDown(0) && (sb.fishType == FishType.FISH_2D || sb.fishType == FishType.BIG_2D)) 
                 {   // Clic izquierdo
                     sb.ChangeBehaviourState(SteeringBehaviour.FishStates.SEEK);
                 }
 
-                if (sb.fishType == FishEntry.FishType.LITTLE) 
+                if (sb.fishType == FishType.LITTLE_2D) 
                     sb.ChangeBehaviourState(SteeringBehaviour.FishStates.FLEE);
                
             }

@@ -6,7 +6,7 @@ using UnityEngine;
 public class SteeringBehaviour : MonoBehaviour
 {
     #region VARS
-    [Header("FishEntry")] public FishEntry.FishType fishType; 
+    [Header("FishEntry")] public FishType fishType; 
 
     #region STATE   
     public enum FishStates { SEEK, FLEE, WANDER, ARRIVE }
@@ -262,7 +262,7 @@ public class SteeringBehaviour : MonoBehaviour
             if (other == this) continue;
 
             // Los peces pequeños evitan a los grandes
-            if (this.fishType == FishEntry.FishType.LITTLE && other.fishType == FishEntry.FishType.BIG)
+            if (this.fishType == FishType.LITTLE_2D && other.fishType == FishType.BIG_2D)
             {
                 float distance = Vector3.Distance(transform.position, other.transform.position);
                 float avoidRadius = 2.0f; // ajusta según la escala

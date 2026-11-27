@@ -15,11 +15,20 @@ MonoBehaviour:
   arrayPrefabs:
   - label: 0
     prefab: {fileID: 2264769529013291632, guid: 3df46e76f15ad6d4792fb2a338f2a03e, type: 3}
-    previewSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+    previewSprite: {fileID: 669406540, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
   - label: 1
     prefab: {fileID: 5701390499921104184, guid: c694adfd131141d4882fe1d38d05788c, type: 3}
-    previewSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+    previewSprite: {fileID: -1521360294, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
   - label: 2
     prefab: {fileID: 7430168765524129477, guid: c0708fa64f6b6fc4ebc35da477f09853, type: 3}
-    previewSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+    previewSprite: {fileID: -109507530, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
+  - label: 3
+    prefab: {fileID: 2264769529013291632, guid: 6d668d1021b65d74ca9faa3e577e1e54, type: 3}
+    previewSprite: {fileID: 669406540, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
+  - label: 4
+    prefab: {fileID: 5701390499921104184, guid: cbc439ccdc478484abb1860c0a38b05c, type: 3}
+    previewSprite: {fileID: -1521360294, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
+  - label: 5
+    prefab: {fileID: 7430168765524129477, guid: e2e5556a2808b4d478e07b32144c37ea, type: 3}
+    previewSprite: {fileID: -109507530, guid: 42f3498a9f88da7418bfacd858648117, type: 3}
   fishAmount: 

@@ -9,7 +9,7 @@ public class SteeringBehaviour : MonoBehaviour
     [Header("FishEntry")] public FishType fishType; 
 
     #region STATE   
-    public enum FishStates { SEEK, FLEE, WANDER, ARRIVE }
+    public enum FishStates { SEEK, FLEE, WANDER, ARRIVE, CAPTURED }
     [SerializeField] private FishStates currentState = FishStates.WANDER;
     #endregion
 
@@ -37,6 +37,7 @@ public class SteeringBehaviour : MonoBehaviour
     [SerializeField] float wanderCircleRadius = 1.5f;
     [SerializeField] float wanderCircleDistance = 1.5f;
     [SerializeField] float maxWanderAngle = 30f;
+    [SerializeField] float minWanderAngle = 10f;
     Vector3 wanderPosition;
 
     [Header("Collision Avoidance")]
@@ -87,7 +88,8 @@ public class SteeringBehaviour : MonoBehaviour
 
     void FixedUpdate()
     {
-        maxVelocity = baseMaxVelocity;
+        if(maxVelocity != baseMaxVelocity) maxVelocity = baseMaxVelocity;
+
         switch (currentState)
         {
             case FishStates.SEEK:
@@ -114,8 +116,6 @@ public class SteeringBehaviour : MonoBehaviour
         }
 
         // Aplicar velocidad
-       /* transform.position += velocity * Time.fixedDeltaTime
-        transform.position = new Vector3(transform.position.x, transform.position.y, 0);*/
         rb.MovePosition(rb.position + (Vector2)velocity * Time.fixedDeltaTime);
 
         // Orientarlo, en lugar de hacer rotaciones que quedan extrañas cuando hay un giro grande en el wander.
@@ -240,7 +240,7 @@ public class SteeringBehaviour : MonoBehaviour
         Vector3 displacement = new Vector3(0, -1, 0) * wanderCircleRadius;
 
         // Pequeño cambio de ángulo aleatorio dentro del rango máximo
-        float randomAngle = UnityEngine.Random.Range(-maxWanderAngle, maxWanderAngle);
+        float randomAngle = UnityEngine.Random.Range(minWanderAngle, maxWanderAngle);
         displacement = SetAngle(displacement, randomAngle * Mathf.Deg2Rad);
 
         // Combinar el centro del círculo con el desplazamiento rotado

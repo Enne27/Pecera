@@ -11,6 +11,11 @@ public class FishManager : MonoBehaviour
     #region VARS    
     [Header("Database")]
     [SerializeField] public FishPrefabs fishDatabase;
+    public enum FISH_DIMENSION
+    {
+        _2D, _3D
+    }
+    public FISH_DIMENSION currentFishDimension;
 
     [Header ("UI")]
     [SerializeField] Slider fishAmountSlider;
@@ -90,6 +95,9 @@ public class FishManager : MonoBehaviour
     /// <param name="fishNum"></param>
     void SpawnFish(float fishNum)
     {
+        // HAY QUE REVISAR QUÉ TIPO DE PEZ, PARA SPAWNEAR 2D O 3D
+
+
         currentFishAmount = new List<int>(new int[fishDatabase.arrayPrefabs.Length]);
         foreach (Transform child in fishTank)
         {
@@ -99,6 +107,12 @@ public class FishManager : MonoBehaviour
 
         for (int i = 0; i < fishNum; i++)
         {
+            // Corrección: Crear una lista más pequeña con el tipo de pez, 2D o 3D dependiendo de la elección y entonces 
+            // hacer el spawn aleatorio entre los que son 2d o 3d
+
+            // El movimiento de los de 3d luego tendrá que cambiarse.
+
+
             int fishType = Random.Range(0, fishDatabase.arrayPrefabs.Length);
             GameObject prefab = fishDatabase.arrayPrefabs[fishType].prefab;
             GameObject fish = Instantiate(prefab, fishTank);

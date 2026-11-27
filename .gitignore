@@ -100,4 +100,6 @@ InitTestScene*.unity*
 
 
 /IAintro/.plastic
-IAintro\.plastic\plastic.wktree
+IAintro/.plastic/plastic.wktree
+IAintro/UserSettings/Layouts/default-6000.dwlt
+/IAintro/UserSettings/Layouts

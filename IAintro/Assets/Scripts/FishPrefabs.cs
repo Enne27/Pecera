@@ -5,43 +5,50 @@ using UnityEngine.UI;
 [CreateAssetMenu(fileName = "FishPrefabsDatabase", menuName = "Pecera/FishPrefabsDatabase")]
 public class FishPrefabs : ScriptableObject
 {
-    public FishEntry[] arrayPrefabs;
+    public FishEntry[] arrayPrefabs2D;
+    public FishEntry[] arrayPrefabs3D;
     public List<int> fishAmount = new List<int>();
 
 #if UNITY_EDITOR
     private void OnValidate() // Sucede cada vez que se cambia algo en el editor.
     {
-        foreach (var entry in arrayPrefabs)
+        foreach (var entry in arrayPrefabs2D)
         {
             if (entry.prefab != null)
             {
                 var spriteRenderer = entry.prefab.GetComponentInChildren<SpriteRenderer>(true);
 
                 if (spriteRenderer != null) entry.previewSprite = spriteRenderer.sprite;
-                else
-                {
-                    entry.previewSprite = null;
-                }
-            }
-            else
-            {
-                entry.previewSprite = null;
-            }
+                else { entry.previewSprite = null; }
+            } else { entry.previewSprite = null; }
+        }
 
+        foreach (var entry in arrayPrefabs3D)
+        {
+            if(entry.prefab != null)
+            {
+                //var meshRenderer = entry.prefab.GetComponentInChildren<MeshRenderer>(true);
+                var meshFilter = entry.prefab.GetComponentInChildren<MeshFilter>(true);
+
+                if(meshFilter != null) entry.previewMesh = meshFilter.sharedMesh;
+                else { entry.previewMesh = null; }
+            }
+            else { entry.previewMesh = null; }
         }
     }
 #endif
 }
 
-public enum FishType
+public enum FISH_DIMENSION
 {
-    FISH_2D,
-    BIG_2D,
-    LITTLE_2D,
+    _2D, _3D
+}
 
-    FISH_3D, 
-    BIG_3D, 
-    LITTLE_3D
+public enum FISH_TYPE
+{
+    FISH,
+    BIG,
+    LITTLE,
 }
 
 /// <summary>
@@ -50,15 +57,9 @@ public enum FishType
 [System.Serializable] 
 public class FishEntry
 {
-    public FishType label;
+    public FISH_TYPE label;
+    public FISH_DIMENSION dimension;
     public GameObject prefab;
     public Sprite previewSprite;
-}
-
-[System.Serializable]
-public class FishEntry3D
-{
-    public FishType label;
-    public GameObject prefab;
     public Mesh previewMesh;
 }

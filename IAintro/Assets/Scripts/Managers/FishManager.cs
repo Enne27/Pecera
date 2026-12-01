@@ -11,10 +11,7 @@ public class FishManager : MonoBehaviour
     #region VARS    
     [Header("Database")]
     [SerializeField] public FishPrefabs fishDatabase;
-    public enum FISH_DIMENSION
-    {
-        _2D, _3D
-    }
+    
     public FISH_DIMENSION currentFishDimension;
 
     [Header ("UI")]
@@ -61,11 +58,11 @@ public class FishManager : MonoBehaviour
     }
     #endregion
 
-    private void Start()
+    private void Start() 
     {
         //fishAmountSlider.wholeNumbers = true; "Forzamos a que solo de enteros. Lo he hecho desde el inspector"
         currentFishAmount = new List<int>(fishDatabase.fishAmount);
-        FishAmountChanged(fishStartingNum);
+        //FishAmountChanged(fishStartingNum);
     }
 
     private void OnEnable()
@@ -89,16 +86,36 @@ public class FishManager : MonoBehaviour
         UI_Manager.instance.UpdateFishAmountUI(currentFishAmount);
     }
 
+    public void StartingFish()
+    {
+        FishAmountChanged(fishStartingNum);
+    }
+
+    /// <summary>
+    /// Cogemos una lista u otra dependiendo de la dimensión en la que estemos trabajando.
+    /// </summary>
+    private FishEntry[] CurrentFishPrefabs
+    {
+        get 
+        { 
+            return currentFishDimension == FISH_DIMENSION._2D
+                ? fishDatabase.arrayPrefabs2D
+                : fishDatabase.arrayPrefabs3D;
+        }
+    }
+
     /// <summary>
     /// Método que hace la instanciación del pez.
     /// </summary>
     /// <param name="fishNum"></param>
     void SpawnFish(float fishNum)
     {
-        // HAY QUE REVISAR QUÉ TIPO DE PEZ, PARA SPAWNEAR 2D O 3D
+        FishEntry[] availableFish = CurrentFishPrefabs;
 
+        if (availableFish == null || availableFish.Length == 0) return;
 
-        currentFishAmount = new List<int>(new int[fishDatabase.arrayPrefabs.Length]);
+        currentFishAmount = new List<int>(new int[availableFish.Length]);
+
         foreach (Transform child in fishTank)
         {
             Destroy(child.gameObject);
@@ -107,18 +124,19 @@ public class FishManager : MonoBehaviour
 
         for (int i = 0; i < fishNum; i++)
         {
-            // Corrección: Crear una lista más pequeña con el tipo de pez, 2D o 3D dependiendo de la elección y entonces 
-            // hacer el spawn aleatorio entre los que son 2d o 3d
-
             // El movimiento de los de 3d luego tendrá que cambiarse.
 
+            int fishIndex = Random.Range(0, availableFish.Length);
+            GameObject prefab = availableFish[fishIndex].prefab;
 
-            int fishType = Random.Range(0, fishDatabase.arrayPrefabs.Length);
-            GameObject prefab = fishDatabase.arrayPrefabs[fishType].prefab;
             GameObject fish = Instantiate(prefab, fishTank);
+
+
             SteeringBehaviour entry = fish.GetComponent<SteeringBehaviour>();
-            entry.fishType = fishDatabase.arrayPrefabs[fishType].label;
-            currentFishAmount[fishType]++;
+
+            entry.fishType = availableFish[fishIndex].label;
+
+            currentFishAmount[fishIndex]++;
             allFishes.Add(fish);
 
             Transform fishRect = fish.GetComponent<Transform>();

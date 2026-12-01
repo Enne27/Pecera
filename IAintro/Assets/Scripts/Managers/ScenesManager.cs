@@ -17,13 +17,13 @@ public class ScenesManager : MonoBehaviour
         if (twoD_Button != null && peceraScene_go != null && threeD_Button != null)
         {
             twoD_Button.onClick.AddListener(() => {
+                FishManager.instance.currentFishDimension = FISH_DIMENSION._2D;
                 ActivateFishTank();
-                FishManager.instance.currentFishDimension = FishManager.FISH_DIMENSION._2D;
             });
                 
             threeD_Button.onClick.AddListener(() => {
+                FishManager.instance.currentFishDimension = FISH_DIMENSION._3D;
                 ActivateFishTank();
-                FishManager.instance.currentFishDimension = FishManager.FISH_DIMENSION._3D;
             });
         }
                 
@@ -34,6 +34,7 @@ public class ScenesManager : MonoBehaviour
     {
         menuScene_go.SetActive(false);
         peceraScene_go.SetActive(true);
+        FishManager.instance.StartingFish();
     }
 
     private void ActivateMenu()

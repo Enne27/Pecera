@@ -49,9 +49,9 @@ public class UI_Manager : MonoBehaviour
         string info = "";
         FishPrefabs fish_db = FishManager.instance.fishDatabase;
 
-        for (int currentFish = 0; currentFish < fish_db.arrayPrefabs.Length; currentFish++)
+        for (int currentFish = 0; currentFish < fish_db.arrayPrefabs2D.Length; currentFish++)
         {
-            string label = fish_db.arrayPrefabs[currentFish].label.ToString();
+            string label = fish_db.arrayPrefabs2D[currentFish].label.ToString();
             if(label.Contains("2D"))
                 info += $"<voffset=10><sprite name=\"{label}\"></voffset> {fishAmount[currentFish]}";
             if (currentFish < fishAmount.Count - 1) info += ",    ";
